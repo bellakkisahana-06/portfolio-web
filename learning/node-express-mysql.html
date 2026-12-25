@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 03: Node.js, Express.js & MySQL — Learning — Sahana R Bellakki</title>
+  <meta name="description" content="Understanding a recycler request management API with Node.js, Express routing, MySQL schema, and a browser-only simulator.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-fade">
+  <div class="aura-container" id="aura" aria-hidden="true">
+    <div class="bloom bloom-blue"></div>
+    <div class="bloom bloom-red"></div>
+    <div class="bloom bloom-purple"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== FLOATING GLASS PILL NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Sahana R Bellakki home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span class="brand-text">Sahana</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../learning.html" class="active" aria-current="page">Learning</a>
+        <a href="../skills.html">Skills</a>
+        <a href="../projects.html">Projects</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-section subpage-top" aria-label="Module 03: Node.js, Express.js & MySQL">
+      <div class="container">
+        <article id="learning-node-express" class="module-view">
+          <div class="module-topbar">
+            <a class="back-btn" href="../learning.html">← Back to Learning</a>
+            <nav class="module-switcher" aria-label="Switch learning module">
+              <a href="html-css.html" class="module-switch-btn">01 HTML &amp; CSS</a>
+              <a href="javascript.html" class="module-switch-btn">02 JavaScript</a>
+              <a href="node-express-mysql.html" class="module-switch-btn active" aria-current="page">03 Node &amp; MySQL</a>
+              <a href="react.html" class="module-switch-btn">04 React</a>
+            </nav>
+          </div>
+
+          <div class="module-hero">
+            <!-- hero eyebrow -->
+            <div class="module-hero-eyebrow">
+              <span class="module-num">Module 03 of 04</span>
+              <span class="topic-pill">Backend &amp; Database Concepts</span>
+            </div>
+            <h1 class="module-page-title">Node.js, Express.js &amp; MySQL</h1>
+            <p class="module-concept">Concept: Understanding a Recycler Request Management API</p>
+            <p class="module-intro">
+              This module explains how JavaScript moves outside the browser to power backend servers, how Express.js organizes HTTP routes and middleware,
+              and how MySQL persists connected records safely across tables.
+            </p>
+            <div class="callout warn">
+              <strong>Important Note:</strong> This portfolio itself runs purely as static HTML, CSS, and vanilla JavaScript. No live Node.js server or MySQL database is running here — the simulator below is a frontend teaching tool only.
+            </div>
+          </div>
+
+          <!-- Part 01 -->
+          <div class="module-block">
+            <span class="block-label">Part 01</span>
+            <h4 class="block-title">Node.js Runtime &amp; CommonJS Modules</h4>
+            <p class="block-desc">
+              <strong>Node.js</strong> runs JavaScript outside the browser using Chrome’s <strong>V8 engine</strong>. Instead of writing everything inside one large file,
+              Node organizes code into reusable <strong>CommonJS modules</strong> loaded with <code>require()</code> and shared via <code>module.exports</code>.
+            </p>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Custom CommonJS Module</h3>
+                <p>Separating validation helpers makes server logic easier to read and test.</p>
+                <div class="code-box">
+                  <div class="code-header">
+                    <span class="code-title"><span class="code-lang">JS</span> requestValidator.js</span>
+                    <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+                  </div>
+                  <pre><code>function isValidWeight(weight) {
+  return typeof weight === "number" &amp;&amp; weight &gt; 0;
+}
+
+module.exports = { isValidWeight };</code></pre>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Basic Built-in HTTP Server</h3>
+                <p>Node’s native <code>http</code> module listens on a port and responds directly to incoming requests.</p>
+                <div class="code-box">
+                  <div class="code-header">
+                    <span class="code-title"><span class="code-lang">JS</span> basic-server.js</span>
+                    <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+                  </div>
+                  <pre><code>const http = require("http");
+const { isValidWeight } = require("./requestValidator");
+
+const server = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({
+    service: "Recycler API Demo",
+    sampleValid: isValidWeight(1.5)
+  }));
+});
+
+server.listen(5000, () =&gt; {
+  console.log("Server listening on port 5000");
+});</code></pre>
+                </div>
+              </div>
+            </div>
+            <details class="explain-panel">
+              <summary>Expected output &amp; concept summary</summary>
+              <div class="explain-body">
+                <ul>
+                  <li><code>require("http")</code> imports Node’s built-in networking module; <code>require("./requestValidator")</code> imports our local file.</li>
+                  <li><code>res.writeHead(200, ...)</code> sets the HTTP status code and response content type header so clients know JSON is returned.</li>
+                  <li><strong>Expected JSON response:</strong> <code>{ "service": "Recycler API Demo", "sampleValid": true }</code></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- Part 02 -->
+          <div class="module-block">
+            <span class="block-label">Part 02</span>
+            <h4 class="block-title">Express.js Routing, HTTP Methods &amp; Middleware</h4>
+            <p class="block-desc">
+              <strong>Express.js</strong> simplifies building web APIs on top of Node.js by offering clean route handlers for HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>),
+              request (<code>req</code>) and response (<code>res</code>) helpers, and middleware such as <code>express.json()</code> to parse JSON request bodies into <code>req.body</code>.
+            </p>
+
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-title"><span class="code-lang">JS</span> routes-example.js</span>
+                <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+              </div>
+              <pre><code>const express = require("express");
+const app = express();
+
+// Middleware: parses incoming JSON bodies into req.body
+app.use(express.json());
+
+// GET: List available recyclers
+app.get("/api/recyclers", (req, res) =&gt; {
+  res.json(recyclers);
+});
+
+// GET: List all collection requests
+app.get("/api/requests", (req, res) =&gt; {
+  res.json(requests);
+});
+
+// POST: Create a new collection request
+app.post("/api/requests", (req, res) =&gt; {
+  const { item_name, category, weight, recycler_id } = req.body;
+  if (!item_name || !weight || weight &lt;= 0) {
+    return res.status(400).json({ error: "Valid item name and weight required" });
+  }
+  const newReq = { request_id: 104, item_name, category, weight, status: "Submitted", recycler_id };
+  res.status(201).json({ message: "Created", data: newReq });
+});
+
+// PUT: Update the status of an existing request using :id parameter
+app.put("/api/requests/:id", (req, res) =&gt; {
+  const requestId = Number(req.params.id);
+  const { status } = req.body;
+  res.json({ request_id: requestId, status });
+});</code></pre>
+            </div>
+            <details class="explain-panel">
+              <summary>Understanding routes, status codes &amp; middleware</summary>
+              <div class="explain-body">
+                <ul>
+                  <li><code>app.use(express.json())</code> runs before route handlers so JSON sent by a client is accessible as a JavaScript object on <code>req.body</code>.</li>
+                  <li><code>GET</code> reads data, <code>POST</code> creates new records (returning <code>201 Created</code>), and <code>PUT</code> updates an existing record identified by <code>req.params.id</code>.</li>
+                  <li>Returning <code>400 Bad Request</code> when inputs are invalid prevents incomplete records from reaching the database.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- Part 03 -->
+          <div class="module-block">
+            <span class="block-label">Part 03</span>
+            <h4 class="block-title">MySQL Relational Database &amp; SQL Operations</h4>
+            <p class="block-desc">
+              Relational databases store structured data in tables made of rows (records) and typed columns.
+              A <strong>Primary Key (PK)</strong> uniquely identifies every row, while a <strong>Foreign Key (FK)</strong> links rows in one table to another — here, every collection request belongs to a recycler.
+            </p>
+
+            <div class="grid-2" style="margin-bottom:16px">
+              <div class="card">
+                <h3>Table: <code>recyclers</code></h3>
+                <ul>
+                  <li><code>recycler_id</code> — INT, <strong>PRIMARY KEY</strong></li>
+                  <li><code>recycler_name</code> — VARCHAR(100), NOT NULL</li>
+                  <li><code>location</code> — VARCHAR(100)</li>
+                  <li><code>contact</code> — VARCHAR(30)</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Table: <code>collection_requests</code></h3>
+                <ul>
+                  <li><code>request_id</code> — INT, <strong>PRIMARY KEY</strong></li>
+                  <li><code>item_name</code> — VARCHAR(100), NOT NULL</li>
+                  <li><code>category</code> — VARCHAR(50)</li>
+                  <li><code>weight</code> — DECIMAL(6,2)</li>
+                  <li><code>status</code> — VARCHAR(30)</li>
+                  <li><code>recycler_id</code> — INT, <strong>FOREIGN KEY</strong> → <code>recyclers(recycler_id)</code></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-title"><span class="code-lang">SQL</span> recycler-schema-and-crud.sql</span>
+                <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+              </div>
+              <pre><code>-- 1. CREATE TABLE with Primary Key and Foreign Key
+CREATE TABLE recyclers (
+  recycler_id INT PRIMARY KEY AUTO_INCREMENT,
+  recycler_name VARCHAR(100) NOT NULL,
+  location VARCHAR(100) NOT NULL,
+  contact VARCHAR(30)
+);
+
+CREATE TABLE collection_requests (
+  request_id INT PRIMARY KEY AUTO_INCREMENT,
+  item_name VARCHAR(100) NOT NULL,
+  category VARCHAR(50) NOT NULL,
+  weight DECIMAL(6,2) NOT NULL,
+  status VARCHAR(30) DEFAULT 'Submitted',
+  recycler_id INT,
+  FOREIGN KEY (recycler_id) REFERENCES recyclers(recycler_id)
+);
+
+-- 2. INSERT a new record
+INSERT INTO collection_requests (item_name, category, weight, status, recycler_id)
+VALUES ('Old Li-ion Power Bank', 'Batteries', 0.30, 'Submitted', 3);
+
+-- 3. SELECT records
+SELECT request_id, item_name, status FROM collection_requests;
+
+-- 4. UPDATE an existing record's status
+UPDATE collection_requests SET status = 'Assigned' WHERE request_id = 102;
+
+-- 5. DELETE a record
+DELETE FROM collection_requests WHERE request_id = 103;
+
+-- 6. JOIN both tables to show recycler names alongside requests
+SELECT cr.request_id, cr.item_name, cr.status, r.recycler_name
+FROM collection_requests cr
+INNER JOIN recyclers r ON cr.recycler_id = r.recycler_id;</code></pre>
+            </div>
+            <details class="explain-panel">
+              <summary>What each SQL operation does</summary>
+              <div class="explain-body">
+                <ul>
+                  <li><code>CREATE TABLE</code> defines the table structure, column data types, and key constraints.</li>
+                  <li><code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, and <code>DELETE</code> form the core <strong>CRUD</strong> operations (Create, Read, Update, Delete).</li>
+                  <li>Always include a <code>WHERE</code> clause with <code>UPDATE</code> and <code>DELETE</code> so only the intended row is changed or removed.</li>
+                  <li><code>INNER JOIN</code> matches each request’s <code>recycler_id</code> to the corresponding row in <code>recyclers</code> so you can display friendly names instead of just numeric IDs.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- Request Lifecycle Diagram -->
+          <div class="module-block">
+            <span class="block-label">System Flow</span>
+            <h4 class="block-title">Lifecycle of a Recycler Collection Request</h4>
+            <div class="flow-diagram" role="list" aria-label="Six steps of a recycler API request lifecycle">
+              <div class="flow-step" role="listitem">
+                <span class="flow-step-num">1</span>
+                <h4>User Submits</h4>
+                <p>Browser sends HTTP request with form JSON.</p>
+              </div>
+              <div class="flow-step" role="listitem">
+                <span class="flow-step-num">2</span>
+                <h4>Express Receives</h4>
+                <p>Route handler reads <code>req.body</code> via middleware.</p>
+              </div>
+              <div class="flow-step" role="listitem">
+                <span class="flow-step-num">3</span>
+                <h4>Server Validates</h4>
+                <p>Checks required fields &amp; positive weight.</p>
+              </div>
+              <div class="flow-step" role="listitem">
+                <span class="flow-step-num">4</span>
+                <h4>MySQL Stores</h4>
+                <p>Executes parameterized SQL <code>INSERT</code>/<code>UPDATE</code>.</p>
+              </div>
+              <div class="flow-step" role="listitem">
+                <span class="flow-step-num">5</span>
+                <h4>Server Responds</h4>
+                <p>Returns status code &amp; JSON result.</p>
+              </div>
+              <div class="flow-step" role="listitem">
+                <span class="flow-step-num">6</span>
+                <h4>Browser Displays</h4>
+                <p>UI updates cleanly without full reload.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive API / SQL Simulator -->
+          <div class="module-block">
+            <span class="block-label">Interactive Simulator</span>
+            <h4 class="block-title">API &amp; SQL Request Playground</h4>
+            <div class="lab-panel" id="api-sql-sim">
+              <div class="lab-header">
+                <div class="tab-group" role="group" aria-label="HTTP method selector">
+                  <button type="button" class="method-btn get active" data-sim-method="GET" aria-pressed="true">GET</button>
+                  <button type="button" class="method-btn post" data-sim-method="POST" aria-pressed="false">POST</button>
+                  <button type="button" class="method-btn put" data-sim-method="PUT" aria-pressed="false">PUT</button>
+                  <button type="button" class="method-btn delete" data-sim-method="DELETE" aria-pressed="false">DELETE</button>
+                </div>
+                <div class="tab-group">
+                  <span class="sim-badge">Frontend Simulation Only · No Real Server</span>
+                  <button type="button" id="sim-reset-db" class="btn btn-secondary btn-sm">Reset Sample Data</button>
+                </div>
+              </div>
+
+              <!-- GET Panel -->
+              <div data-sim-panel="GET">
+                <p class="block-desc" style="margin-bottom:10px">Inspect sample data using read-only <code>GET</code> endpoints and matching <code>SELECT</code> / <code>JOIN</code> queries:</p>
+                <div class="tab-group">
+                  <button type="button" id="sim-get-recyclers" class="btn btn-secondary btn-sm">GET /api/recyclers</button>
+                  <button type="button" id="sim-get-requests" class="btn btn-secondary btn-sm">GET /api/requests</button>
+                  <button type="button" id="sim-get-join" class="btn btn-primary btn-sm">GET Joined View (SQL JOIN)</button>
+                </div>
+              </div>
+
+              <!-- POST Panel -->
+              <div data-sim-panel="POST" hidden>
+                <form id="sim-post-form" novalidate>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="sim-post-item">item_name</label>
+                      <input id="sim-post-item" type="text" placeholder="e.g. Broken Keyboard">
+                    </div>
+                    <div class="field">
+                      <label for="sim-post-cat">category</label>
+                      <select id="sim-post-cat">
+                        <option value="Computing">Computing</option>
+                        <option value="Mobile Devices">Mobile Devices</option>
+                        <option value="Batteries">Batteries</option>
+                        <option value="Accessories">Accessories</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="sim-post-weight">weight (kg)</label>
+                      <input id="sim-post-weight" type="number" step="0.05" placeholder="e.g. 0.75">
+                    </div>
+                    <div class="field">
+                      <label for="sim-post-recycler">recycler_id (Foreign Key)</label>
+                      <select id="sim-post-recycler">
+                        <option value="1">#1 — GreenLoop Recovery Hub</option>
+                        <option value="2">#2 — EcoSpark Dismantlers</option>
+                        <option value="3">#3 — SafeCell Collection Point</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button type="submit" class="btn btn-primary btn-sm">Simulate POST /api/requests</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- PUT Panel -->
+              <div data-sim-panel="PUT" hidden>
+                <form id="sim-put-form" class="inline-row" novalidate>
+                  <div class="field">
+                    <label for="sim-put-id">Target Request (:id)</label>
+                    <select id="sim-put-id"></select>
+                  </div>
+                  <div class="field">
+                    <label for="sim-put-status">New Status</label>
+                    <select id="sim-put-status">
+                      <option value="Submitted">Submitted</option>
+                      <option value="Assigned">Assigned</option>
+                      <option value="Collected">Collected</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Simulate PUT /api/requests/:id</button>
+                </form>
+              </div>
+
+              <!-- DELETE Panel -->
+              <div data-sim-panel="DELETE" hidden>
+                <form id="sim-del-form" class="inline-row" novalidate>
+                  <div class="field">
+                    <label for="sim-del-id">Target Request (:id)</label>
+                    <select id="sim-del-id"></select>
+                  </div>
+                  <button type="submit" class="btn btn-secondary btn-sm">Simulate DELETE /api/requests/:id</button>
+                </form>
+              </div>
+
+              <div class="grid-2" style="margin-top:16px">
+                <div class="code-box" style="margin:0">
+                  <div class="code-header"><span class="code-title"><span class="code-lang">HTTP / SQL</span> Simulated Execution</span></div>
+                  <pre><code id="sim-http-log"></code></pre>
+                  <div class="code-header" style="border-top:1px solid #2a313c"><span class="code-title">Corresponding SQL Query</span></div>
+                  <pre><code id="sim-sql-log"></code></pre>
+                </div>
+                <div class="code-box" style="margin:0">
+                  <div class="code-header"><span class="code-title"><span class="code-lang">JSON</span> Simulated Response</span></div>
+                  <pre><code id="sim-json-out" aria-live="polite"></code></pre>
+                </div>
+              </div>
+
+              <h5 class="sub-heading" style="margin-top:20px">Simulated Table: <code>collection_requests</code></h5>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>request_id (PK)</th><th>item_name</th><th>category</th><th>weight</th><th>status</th><th>recycler_id (FK)</th></tr>
+                  </thead>
+                  <tbody id="sim-requests-body"></tbody>
+                </table>
+              </div>
+
+              <h5 class="sub-heading" style="margin-top:16px">Simulated Table: <code>recyclers</code></h5>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>recycler_id (PK)</th><th>recycler_name</th><th>location</th><th>contact</th></tr>
+                  </thead>
+                  <tbody id="sim-recyclers-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-footer-nav">
+            <a class="btn btn-outline btn-sm" href="javascript.html">← Previous: Module 02</a>
+            <a class="btn btn-outline btn-sm" href="react.html">Next: Module 04 — React →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== AURA MINIMAL FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-logo">Sahana R Bellakki</div>
+    <p class="footer-copy">
+      USN <code>01FE25BCS348</code> · B.E. CSE (Division F, 3rd Semester, Roll No. 625) · KLE Technological University, Hubballi<br>
+      Set in Instrument Sans.
+    </p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/learning.js"></script>
+  <script src="../js/demos.js"></script>
+</body>
+</html>

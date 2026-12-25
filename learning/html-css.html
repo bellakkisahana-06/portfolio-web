@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 01: HTML & CSS — Learning — Sahana R Bellakki</title>
+  <meta name="description" content="Building and styling a responsive e-waste awareness webpage with HTML5, CSS3, and a live editable sandbox.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-fade">
+  <div class="aura-container" id="aura" aria-hidden="true">
+    <div class="bloom bloom-blue"></div>
+    <div class="bloom bloom-red"></div>
+    <div class="bloom bloom-purple"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== FLOATING GLASS PILL NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Sahana R Bellakki home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span class="brand-text">Sahana</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../learning.html" class="active" aria-current="page">Learning</a>
+        <a href="../skills.html">Skills</a>
+        <a href="../projects.html">Projects</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-section subpage-top" aria-label="Module 01: HTML & CSS">
+      <div class="container">
+        <article id="learning-html-css" class="module-view">
+          <div class="module-topbar">
+            <a class="back-btn" href="../learning.html">← Back to Learning</a>
+            <nav class="module-switcher" aria-label="Switch learning module">
+              <a href="html-css.html" class="module-switch-btn active" aria-current="page">01 HTML &amp; CSS</a>
+              <a href="javascript.html" class="module-switch-btn">02 JavaScript</a>
+              <a href="node-express-mysql.html" class="module-switch-btn">03 Node &amp; MySQL</a>
+              <a href="react.html" class="module-switch-btn">04 React</a>
+            </nav>
+          </div>
+
+          <div class="module-hero">
+            <!-- hero eyebrow -->
+            <div class="module-hero-eyebrow">
+              <span class="module-num">Module 01 of 04</span>
+              <span class="topic-pill">Markup &amp; Styling</span>
+            </div>
+            <h1 class="module-page-title">HTML &amp; CSS</h1>
+            <p class="module-concept">Concept: Building and Styling a Responsive E-Waste Information Page</p>
+            <p class="module-intro">
+              HTML defines the meaning and structure of webpage content, while CSS controls its layout, colours, typography, and responsiveness across screen sizes.
+              This learning exercise walks through creating a simple electronic waste awareness guide named <code>ewaste-guide.html</code>.
+            </p>
+            <div class="callout warn">
+              <strong>Learning Exercise Note:</strong> <code>ewaste-guide.html</code> is a small practice example created to demonstrate HTML and CSS fundamentals — it is not a deployed website or a separate completed project.
+            </div>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Topics Covered</span>
+            <h4 class="block-title">Core Concepts Studied</h4>
+            <div class="grid-2">
+              <div>
+                <h5 class="sub-heading" style="margin-top:4px">HTML Fundamentals</h5>
+                <div class="topic-chip-grid">
+                  <div class="topic-chip">HTML document structure</div>
+                  <div class="topic-chip">Semantic elements</div>
+                  <div class="topic-chip">Headings and paragraphs</div>
+                  <div class="topic-chip">Lists and tables</div>
+                  <div class="topic-chip">Links and navigation</div>
+                  <div class="topic-chip">Images and media</div>
+                  <div class="topic-chip">Forms and input elements</div>
+                  <div class="topic-chip">Buttons and accessibility basics</div>
+                </div>
+              </div>
+              <div>
+                <h5 class="sub-heading" style="margin-top:4px">CSS Styling &amp; Layout</h5>
+                <div class="topic-chip-grid">
+                  <div class="topic-chip">Selectors and properties</div>
+                  <div class="topic-chip">Colours and typography</div>
+                  <div class="topic-chip">Box model</div>
+                  <div class="topic-chip">Margin and padding</div>
+                  <div class="topic-chip">Flexbox</div>
+                  <div class="topic-chip">CSS Grid</div>
+                  <div class="topic-chip">Positioning</div>
+                  <div class="topic-chip">Responsive media queries</div>
+                  <div class="topic-chip">Hover effects and transitions</div>
+                  <div class="topic-chip">CSS variables</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Concept Explanation</span>
+            <h4 class="block-title">How Structure and Presentation Work Together</h4>
+            <div class="grid-2">
+              <div class="card">
+                <h3>HTML: Meaning &amp; Structure</h3>
+                <ul>
+                  <li><strong>Semantic landmarks:</strong> Tags such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;article&gt;</code> describe the role of each block for browsers and assistive tools.</li>
+                  <li><strong>Hierarchy &amp; lists:</strong> Using one <code>&lt;h1&gt;</code> followed by <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code> keeps the outline clear; <code>&lt;ul&gt;</code> groups categories cleanly.</li>
+                  <li><strong>Accessible controls:</strong> Native <code>&lt;button type="button"&gt;</code> supports keyboard focus and screen readers automatically, and <code>aria-live="polite"</code> announces updates.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>CSS: Layout, Style &amp; Adaptation</h3>
+                <ul>
+                  <li><strong>CSS variables:</strong> Storing colours in <code>:root</code> (such as <code>--eco-green</code>) lets you update the entire theme from one place.</li>
+                  <li><strong>Flexbox &amp; Grid:</strong> Flexbox aligns the header logo and navigation links on one row, while CSS Grid arranges the category items into clean responsive columns.</li>
+                  <li><strong>Media queries:</strong> <code>@media (max-width: 480px)</code> switches the two-column category grid to one column on narrow mobile screens.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Code Examples</span>
+            <h4 class="block-title">Example: <code>ewaste-guide.html</code> &amp; <code>ewaste-guide.css</code></h4>
+
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-title"><span class="code-lang">HTML</span> ewaste-guide.html</span>
+                <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+              </div>
+              <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;E-Waste Awareness&lt;/title&gt;
+  &lt;link rel="stylesheet" href="ewaste-guide.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-top"&gt;
+    &lt;h1&gt;E-Waste Awareness&lt;/h1&gt;
+    &lt;nav aria-label="Guide sections"&gt;
+      &lt;a href="#categories"&gt;Categories&lt;/a&gt;
+      &lt;a href="#safety"&gt;Safety&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main class="guide"&gt;
+    &lt;section class="intro"&gt;
+      &lt;h2&gt;Why Responsible Disposal Matters&lt;/h2&gt;
+      &lt;p&gt;Old phones, batteries, and laptops contain recoverable metals
+      as well as hazardous materials that should never enter household bins.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="categories"&gt;
+      &lt;h3&gt;Common E-Waste Categories&lt;/h3&gt;
+      &lt;ul class="cat-list"&gt;
+        &lt;li&gt;Mobile Devices&lt;/li&gt;
+        &lt;li&gt;Computing Equipment&lt;/li&gt;
+        &lt;li&gt;Lithium-Ion Batteries&lt;/li&gt;
+        &lt;li&gt;Home Appliances&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;article id="safety" class="safety-card"&gt;
+      &lt;h3&gt;Battery Safety Tip&lt;/h3&gt;
+      &lt;p&gt;Tape exposed battery terminals and keep swollen cells in a
+      non-combustible container until handed to a recycler.&lt;/p&gt;
+      &lt;button type="button"&gt;Show Disposal Recommendation&lt;/button&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <details class="explain-panel">
+              <summary>Line-by-line explanation: Important HTML elements</summary>
+              <div class="explain-body">
+                <ul>
+                  <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> ensures mobile browsers scale the layout to the actual screen width so media queries work properly.</li>
+                  <li><code>&lt;nav aria-label="Guide sections"&gt;</code> labels the navigation landmark for screen readers, while <code>href="#categories"</code> links smoothly to the matching section <code>id</code>.</li>
+                  <li><code>&lt;ul class="cat-list"&gt;</code> semantically marks the four e-waste categories as a list before CSS arranges them as a grid.</li>
+                  <li><code>&lt;article class="safety-card"&gt;</code> wraps self-contained safety guidance that makes sense even on its own.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-title"><span class="code-lang">CSS</span> ewaste-guide.css</span>
+                <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+              </div>
+              <pre><code>:root {
+  --eco-green: #1d6b56;
+  --eco-dark: #123c31;
+  --bg: #f4f8f6;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+}
+
+.site-top {
+  background: var(--eco-dark);
+  color: #ffffff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cat-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.safety-card {
+  background: var(--card);
+  border-left: 4px solid var(--eco-green);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 3px 12px rgba(18, 60, 49, 0.08);
+}
+
+button {
+  background: var(--eco-green);
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover { background: var(--eco-dark); }
+
+@media (max-width: 480px) {
+  .cat-list { grid-template-columns: 1fr; }
+}</code></pre>
+            </div>
+
+            <details class="explain-panel">
+              <summary>Line-by-line explanation: Key CSS properties</summary>
+              <div class="explain-body">
+                <ul>
+                  <li><code>box-sizing: border-box;</code> includes padding and borders inside an element’s declared width, preventing unexpected overflow.</li>
+                  <li><code>display: flex; justify-content: space-between;</code> pushes the title to the left and navigation links to the right, wrapping neatly on smaller screens with <code>flex-wrap: wrap</code>.</li>
+                  <li><code>grid-template-columns: repeat(2, 1fr);</code> splits the category list into two equal columns; the media query collapses it to <code>1fr</code> at 480px or narrower.</li>
+                  <li><code>transition: background 0.2s;</code> smoothly animates the button colour change when hovered.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Output Preview &amp; Interactive Sandbox</span>
+            <h4 class="block-title">Try Editing <code>ewaste-guide.html</code> &amp; CSS Live</h4>
+            <p class="block-desc">
+              Edit the HTML or CSS below, press <strong>Apply Changes</strong> to update the live browser preview, and toggle between Desktop and Mobile widths to observe the responsive media query in action.
+            </p>
+
+            <div class="lab-panel">
+              <div class="editor-tabs">
+                <div class="tab-group" role="group" aria-label="Editor file tabs">
+                  <button type="button" class="tab-btn active" data-editor-tab="html" aria-pressed="true">ewaste-guide.html</button>
+                  <button type="button" class="tab-btn" data-editor-tab="css" aria-pressed="false">ewaste-guide.css</button>
+                </div>
+                <div class="tab-group">
+                  <button type="button" class="tab-btn active" data-preview-vp="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" class="tab-btn" data-preview-vp="mobile" aria-pressed="false">Mobile (390px)</button>
+                </div>
+              </div>
+
+              <label for="html-css-editor" class="sr-only">Editable HTML and CSS code</label>
+              <textarea id="html-css-editor" class="code-editor-area" spellcheck="false"></textarea>
+
+              <div class="inline-row" style="margin-top:10px">
+                <button type="button" id="apply-preview-btn" class="btn btn-primary btn-sm">Apply Changes</button>
+                <button type="button" id="reset-preview-btn" class="btn btn-secondary btn-sm">Reset Example</button>
+              </div>
+
+              <div id="preview-frame-wrap" class="preview-frame-wrap">
+                <div class="preview-chrome">
+                  <span>Browser Preview — ewaste-guide.html</span>
+                  <span>Sandboxed iframe</span>
+                </div>
+                <iframe id="ewaste-preview" class="preview-iframe" title="Live preview of the e-waste awareness learning webpage" sandbox="allow-scripts"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-footer-nav">
+            <a class="back-btn" href="../learning.html">← Back to Learning Overview</a>
+            <a class="btn btn-outline btn-sm" href="javascript.html">Next: Module 02 — JavaScript →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== AURA MINIMAL FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-logo">Sahana R Bellakki</div>
+    <p class="footer-copy">
+      USN <code>01FE25BCS348</code> · B.E. CSE (Division F, 3rd Semester, Roll No. 625) · KLE Technological University, Hubballi<br>
+      Set in Instrument Sans.
+    </p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/learning.js"></script>
+  <script src="../js/demos.js"></script>
+</body>
+</html>

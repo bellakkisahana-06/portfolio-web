@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 02: JavaScript — Learning — Sahana R Bellakki</title>
+  <meta name="description" content="Interactive e-waste EcoPoints calculator and validated collection request form built with vanilla JavaScript.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-fade">
+  <div class="aura-container" id="aura" aria-hidden="true">
+    <div class="bloom bloom-blue"></div>
+    <div class="bloom bloom-red"></div>
+    <div class="bloom bloom-purple"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== FLOATING GLASS PILL NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Sahana R Bellakki home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span class="brand-text">Sahana</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../learning.html" class="active" aria-current="page">Learning</a>
+        <a href="../skills.html">Skills</a>
+        <a href="../projects.html">Projects</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-section subpage-top" aria-label="Module 02: JavaScript">
+      <div class="container">
+        <article id="learning-javascript" class="module-view">
+          <div class="module-topbar">
+            <a class="back-btn" href="../learning.html">← Back to Learning</a>
+            <nav class="module-switcher" aria-label="Switch learning module">
+              <a href="html-css.html" class="module-switch-btn">01 HTML &amp; CSS</a>
+              <a href="javascript.html" class="module-switch-btn active" aria-current="page">02 JavaScript</a>
+              <a href="node-express-mysql.html" class="module-switch-btn">03 Node &amp; MySQL</a>
+              <a href="react.html" class="module-switch-btn">04 React</a>
+            </nav>
+          </div>
+
+          <div class="module-hero">
+            <!-- hero eyebrow -->
+            <div class="module-hero-eyebrow">
+              <span class="module-num">Module 02 of 04</span>
+              <span class="topic-pill">Browser Interactivity</span>
+            </div>
+            <h1 class="module-page-title">JavaScript</h1>
+            <p class="module-concept">Concept: Interactive E-Waste Collection Request and EcoPoints Calculator</p>
+            <p class="module-intro">
+              JavaScript adds decision-making, validation, and dynamic DOM updates directly in the browser without reloading the page.
+              Here, we explore these fundamentals through two small recycling-themed exercises.
+            </p>
+            <div class="callout warn">
+              <strong>Illustrative Example Only:</strong> The <code>10 points per kg</code> EcoPoints formula below is strictly a beginner learning example — it is <em>not</em> the actual E-Cycle project reward rule (which awards a fixed 50 EcoPoints per completed recycling transaction in the report). No real recycling request is submitted by this demo.
+            </div>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Topics Covered</span>
+            <h4 class="block-title">Core JavaScript Concepts</h4>
+            <div class="topic-chip-grid">
+              <div class="topic-chip">Variables and data types</div>
+              <div class="topic-chip">Operators</div>
+              <div class="topic-chip">Conditional statements</div>
+              <div class="topic-chip">Functions</div>
+              <div class="topic-chip">Arrays and objects</div>
+              <div class="topic-chip">DOM selection &amp; manipulation</div>
+              <div class="topic-chip">Event listeners</div>
+              <div class="topic-chip">Form validation</div>
+              <div class="topic-chip">Template literals</div>
+              <div class="topic-chip">Basic array methods</div>
+              <div class="topic-chip">Updating page without reload</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Code Example A</span>
+            <h4 class="block-title">Illustrative EcoPoints Calculator</h4>
+            <p class="block-desc">
+              This function reads the entered weight, validates against empty, zero, negative, or non-numeric inputs, and computes an example reward total using <code>weight * 10</code>.
+            </p>
+
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-title"><span class="code-lang">JS</span> ecopoints-calculator.js</span>
+                <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+              </div>
+              <pre><code>function calculateExampleEcoPoints(weightKg) {
+  const POINTS_PER_KG = 10; // Illustrative learning formula
+  return Math.round(weightKg * POINTS_PER_KG);
+}
+
+const calcBtn = document.getElementById("eco-calc-btn");
+const weightInput = document.getElementById("eco-weight");
+const output = document.getElementById("eco-calc-out");
+
+calcBtn.addEventListener("click", () =&gt; {
+  const raw = weightInput.value.trim();
+  const weight = Number(raw);
+
+  if (raw === "" || Number.isNaN(weight) || weight &lt;= 0) {
+    output.textContent = "Please enter a valid positive weight (greater than 0 kg).";
+    return;
+  }
+
+  const points = calculateExampleEcoPoints(weight);
+  output.textContent = `Example result: ${weight.toFixed(2)} kg = ${points} EcoPoints.`;
+});</code></pre>
+            </div>
+
+            <details class="explain-panel">
+              <summary>Explanation of important lines &amp; expected output</summary>
+              <div class="explain-body">
+                <ul>
+                  <li><code>weightInput.value.trim()</code> removes accidental leading/trailing spaces before converting to a number with <code>Number(raw)</code>.</li>
+                  <li>Checking <code>raw === "" || Number.isNaN(weight) || weight &lt;= 0</code> blocks empty strings (which <code>Number("")</code> turns into <code>0</code>), invalid text, zero, and negative values.</li>
+                  <li><code>output.textContent</code> safely updates text on the page without parsing untrusted HTML.</li>
+                  <li><strong>Expected Output:</strong> Entering <code>2.5</code> displays <em>“Example result: 2.50 kg = 25 EcoPoints.”</em>; entering <code>-1</code> or leaving it empty displays the validation message.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Code Example B</span>
+            <h4 class="block-title">Validating a Sample Collection Request Form</h4>
+            <p class="block-desc">
+              Listening to the form’s <code>submit</code> event with <code>event.preventDefault()</code> lets JavaScript validate all fields, collect errors in an array, and render a summary dynamically without refreshing the browser.
+            </p>
+
+            <div class="code-box">
+              <div class="code-header">
+                <span class="code-title"><span class="code-lang">JS</span> collection-request.js</span>
+                <button type="button" class="copy-btn" data-label="Copy">Copy</button>
+              </div>
+              <pre><code>const form = document.querySelector("#js-req-form");
+const summaryOut = document.querySelector("#req-summary-out");
+
+form.addEventListener("submit", (event) =&gt; {
+  event.preventDefault(); // Stop full page reload
+
+  const request = {
+    item: document.getElementById("req-item").value.trim(),
+    category: document.getElementById("req-cat").value,
+    weight: Number(document.getElementById("req-weight").value),
+    method: document.getElementById("req-method").value
+  };
+
+  const errors = [];
+  if (request.item.length &lt; 2) errors.push("Enter an item name.");
+  if (!request.category) errors.push("Select a category.");
+  if (Number.isNaN(request.weight) || request.weight &lt;= 0) {
+    errors.push("Enter a positive weight.");
+  }
+
+  if (errors.length &gt; 0) {
+    summaryOut.textContent = `Validation error: ${errors.join(" ")}`;
+    return;
+  }
+
+  const pts = calculateExampleEcoPoints(request.weight);
+  summaryOut.textContent =
+    `${request.item} (${request.category}, ${request.weight} kg) via ${request.method} — ${pts} example pts.`;
+});</code></pre>
+            </div>
+
+            <details class="explain-panel">
+              <summary>Why arrays, objects &amp; <code>event.preventDefault()</code> are used</summary>
+              <div class="explain-body">
+                <ul>
+                  <li>Grouping form inputs into a single <code>request</code> object keeps related data structured and readable.</li>
+                  <li>Collecting validation messages inside the <code>errors</code> array and combining them with <code>errors.join(" ")</code> informs the user of <em>every</em> problem at once.</li>
+                  <li><code>event.preventDefault()</code> prevents the browser’s default form navigation so the summary updates in place.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="module-block">
+            <span class="block-label">Live Interactive Demo</span>
+            <h4 class="block-title">Try Both JavaScript Exercises</h4>
+
+            <div class="lab-panel">
+              <div class="lab-header">
+                <strong>Part A — Example EcoPoints Calculator (10 pts/kg)</strong>
+                <span class="sim-badge">Learning Example Only</span>
+              </div>
+              <div class="inline-row">
+                <div class="field">
+                  <label for="eco-weight">Sample Weight (kg)</label>
+                  <input id="eco-weight" type="number" step="0.1" placeholder="e.g. 2.5" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="eco-category">E-Waste Category</label>
+                  <select id="eco-category">
+                    <option value="Mobile Devices">Mobile Devices</option>
+                    <option value="Computing Equipment">Computing Equipment</option>
+                    <option value="Batteries">Batteries</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Home Appliances">Home Appliances</option>
+                  </select>
+                </div>
+                <button type="button" id="eco-calc-btn" class="btn btn-primary btn-sm">Calculate Points</button>
+              </div>
+              <div id="eco-calc-out" class="demo-output" aria-live="polite">Enter a weight above (or try 0 / negative values to test validation).</div>
+            </div>
+
+            <div class="lab-panel">
+              <div class="lab-header">
+                <strong>Part B — Sample Collection Request Form</strong>
+                <span class="sim-badge">Browser Only · No Backend Submission</span>
+              </div>
+              <form id="js-req-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="req-item">Item Name</label>
+                    <input id="req-item" type="text" placeholder="e.g. Old Smartphone">
+                  </div>
+                  <div class="field">
+                    <label for="req-cat">E-Waste Category</label>
+                    <select id="req-cat">
+                      <option value="">-- Select category --</option>
+                      <option value="Mobile Devices">Mobile Devices</option>
+                      <option value="Computing Equipment">Computing Equipment</option>
+                      <option value="Batteries">Batteries</option>
+                      <option value="Accessories">Accessories</option>
+                      <option value="Home Appliances">Home Appliances</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="req-weight">Estimated Weight (kg)</label>
+                    <input id="req-weight" type="number" step="0.1" placeholder="e.g. 0.4" inputmode="decimal">
+                  </div>
+                  <div class="field">
+                    <label for="req-method">Disposal Method</label>
+                    <select id="req-method">
+                      <option value="">-- Select method --</option>
+                      <option value="Doorstep Pickup">Doorstep Pickup</option>
+                      <option value="Facility Drop-off">Facility Drop-off</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:14px">
+                  <button type="submit" class="btn btn-primary btn-sm">Generate Request Summary</button>
+                </div>
+              </form>
+              <div id="req-summary-out" class="demo-output" aria-live="polite">Fill in the form and submit to see validation feedback or the generated summary.</div>
+            </div>
+          </div>
+
+          <div class="module-footer-nav">
+            <a class="btn btn-outline btn-sm" href="html-css.html">← Previous: Module 01</a>
+            <a class="btn btn-outline btn-sm" href="node-express-mysql.html">Next: Module 03 — Node & MySQL →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== AURA MINIMAL FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-logo">Sahana R Bellakki</div>
+    <p class="footer-copy">
+      USN <code>01FE25BCS348</code> · B.E. CSE (Division F, 3rd Semester, Roll No. 625) · KLE Technological University, Hubballi<br>
+      Set in Instrument Sans.
+    </p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/learning.js"></script>
+  <script src="../js/demos.js"></script>
+</body>
+</html>
