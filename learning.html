@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Learning — Sahana R Bellakki</title>
+  <meta name="description" content="Interactive coding notebook with four dedicated learning modules covering HTML & CSS, JavaScript, Node.js/Express/MySQL, and React concepts.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-fade">
+  <div class="aura-container" id="aura" aria-hidden="true">
+    <div class="bloom bloom-blue"></div>
+    <div class="bloom bloom-red"></div>
+    <div class="bloom bloom-purple"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== FLOATING GLASS PILL NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Sahana R Bellakki home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span class="brand-text">Sahana</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="learning.html" class="active" aria-current="page">Learning</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="learning" class="page-section subpage-top" aria-labelledby="learning-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Interactive Coding Notebook</span>
+          <h1 id="learning-heading" class="section-title">Learning — My Coding Journey</h1>
+          <p class="section-subtitle">
+            A collection of concepts, experiments, and practical exercises from my journey through programming and software development.
+            Select any module below to read structured explanations, inspect code examples, and try browser-based demonstrations.
+          </p>
+        </div>
+
+        <!-- ===== LEARNING OVERVIEW (4 STAGGERED AURA CARDS) ===== -->
+        <div id="learning-overview" class="learning-overview reveal">
+          <div class="work-grid">
+            <!-- Card 1 -->
+            <a class="topic-card" href="learning/html-css.html" style="--accent-color: rgba(0, 122, 255, 0.28);">
+              <div class="aura-glow" aria-hidden="true"></div>
+              <div class="topic-visual">
+                <div class="topic-visual-top">
+                  <span class="topic-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                  <span class="topic-index">01 / MARKUP &amp; STYLING</span>
+                </div>
+                <div class="topic-code-preview">&lt;header class="site-top"&gt;&lt;h1&gt;E-Waste Awareness&lt;/h1&gt;&lt;/header&gt;</div>
+              </div>
+              <div class="topic-card-info">
+                <h3>HTML &amp; CSS</h3>
+                <p>Building and styling a responsive e-waste awareness webpage using semantic elements, box model, Flexbox, Grid, CSS variables, and media queries.</p>
+                <div class="topic-card-meta">
+                  <span class="mini-tag">Semantic HTML5</span>
+                  <span class="mini-tag">Flexbox &amp; Grid</span>
+                  <span class="mini-tag">Live Sandbox</span>
+                </div>
+                <span class="topic-card-cta">Explore Topics <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a class="topic-card" href="learning/javascript.html" style="--accent-color: rgba(255, 59, 48, 0.24);">
+              <div class="aura-glow" aria-hidden="true"></div>
+              <div class="topic-visual">
+                <div class="topic-visual-top">
+                  <span class="topic-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </span>
+                  <span class="topic-index">02 / BROWSER LOGIC</span>
+                </div>
+                <div class="topic-code-preview">function calculateExampleEcoPoints(kg) { return Math.round(kg * 10); }</div>
+              </div>
+              <div class="topic-card-info">
+                <h3>JavaScript</h3>
+                <p>Practising DOM manipulation, event listeners, form validation, and functions through an interactive EcoPoints calculator and collection request form.</p>
+                <div class="topic-card-meta">
+                  <span class="mini-tag">DOM &amp; Events</span>
+                  <span class="mini-tag">Validation</span>
+                  <span class="mini-tag">Live Calculator</span>
+                </div>
+                <span class="topic-card-cta">Explore Topics <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a class="topic-card" href="learning/node-express-mysql.html" style="--accent-color: rgba(175, 82, 222, 0.26);">
+              <div class="aura-glow" aria-hidden="true"></div>
+              <div class="topic-visual">
+                <div class="topic-visual-top">
+                  <span class="topic-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                  </span>
+                  <span class="topic-index">03 / SERVER &amp; DATABASE</span>
+                </div>
+                <div class="topic-code-preview">POST /api/requests  →  INSERT INTO collection_requests ...</div>
+              </div>
+              <div class="topic-card-info">
+                <h3>Node.js, Express.js &amp; MySQL</h3>
+                <p>Understanding how browser requests move through an Express REST API to a relational MySQL database using a recycler request management scenario.</p>
+                <div class="topic-card-meta">
+                  <span class="mini-tag">REST Routes</span>
+                  <span class="mini-tag">SQL &amp; JOINs</span>
+                  <span class="mini-tag">API Simulator</span>
+                </div>
+                <span class="topic-card-cta">Explore Topics <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a class="topic-card" href="learning/react.html" style="--accent-color: rgba(52, 199, 89, 0.24);">
+              <div class="aura-glow" aria-hidden="true"></div>
+              <div class="topic-visual">
+                <div class="topic-visual-top">
+                  <span class="topic-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+                  </span>
+                  <span class="topic-index">04 / UI ARCHITECTURE</span>
+                </div>
+                <div class="topic-code-preview">&lt;RecyclerCard name="GreenLoop" availability="Pickup" /&gt;</div>
+              </div>
+              <div class="topic-card-info">
+                <h3>React &amp; Component Architecture</h3>
+                <p>Exploring reusable components, JSX, props, <code>useState</code>, controlled forms, conditional rendering, and routing with a recycling dashboard scenario.</p>
+                <div class="topic-card-meta">
+                  <span class="mini-tag">Props &amp; State</span>
+                  <span class="mini-tag">Conditional UI</span>
+                  <span class="mini-tag">Concept Demo</span>
+                </div>
+                <span class="topic-card-cta">Explore Topics <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== AURA MINIMAL FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-logo">Sahana R Bellakki</div>
+    <p class="footer-copy">
+      USN <code>01FE25BCS348</code> · B.E. CSE (Division F, 3rd Semester, Roll No. 625) · KLE Technological University, Hubballi<br>
+      Set in Instrument Sans.
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
